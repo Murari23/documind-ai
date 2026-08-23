@@ -1,0 +1,15 @@
+version: "3.9"
+
+services:
+  documind-api:
+    build: .
+    ports:
+      - "8001:8001"
+    env_file:
+      - .env
+    volumes:
+      - documind_chroma:/app/data/chroma   # persist the vector store across restarts
+    restart: unless-stopped
+
+volumes:
+  documind_chroma:
